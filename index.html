@@ -507,6 +507,7 @@ const DATA = {t: '宗龍的台語課', u: 'https://sites.google.com/ms.mingdao.e
     {t: '💬 互動牆', u: 'https://cyril-mingdao.github.io/class-wall/'},
     {t: '🔔 線頂答題', u: 'https://cyril-mingdao.github.io/taigi-buzzer/'}
   ]},
+  // v58（2026-12-20）：主題教學新增 🔤 英文自學材料：拆解發音學英文 ★★★★（english/，圖示沿用該站 favicon；Sites 主題教學 v12）
   // v57（2026-12-13）：網站紹介兩支影片換新（華語 hZSVIvkQTPM、台語 ik7exlQQUvc，與 Introduction v8 同步）
   // v56（2026-12-12）：「網站紹介＋擴充套件」底下新增 📘 教師手冊（taigi-class-games/manual/，Sites 頂端選單同名連結）
   // v55（2026-12-10）：五級星（舊★→★、★★→★★★、★★★→★★★★），新增 📚 詞彙與語法：台語文詞彙與語法 ★★★★★（Sites 主題教學 v11）
@@ -534,6 +535,9 @@ const DATA = {t: '宗龍的台語課', u: 'https://sites.google.com/ms.mingdao.e
     ]],
     ['💗 情意與素養', [
       ['emotion-quadrant','💗 情緒象限 ★★★'],['ai-level','🤖 AI 協作力五級檢測 ★★★']
+    ]],
+    ['🔤 英文自學材料', [
+      ['english','拆解發音學英文 ★★★★',"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23111111%27%2F%3E%3Ctext%20x%3D%278%27%20y%3D%2744%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%3EA%3C%2Ftext%3E%3Cpath%20d%3D%27M34%2012%20L26%2052%27%20stroke%3D%27%23ffd60a%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-dasharray%3D%271%209%27%2F%3E%3Ctext%20x%3D%2738%27%20y%3D%2744%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27900%27%20fill%3D%27%23ffd60a%27%3Ea%3C%2Ftext%3E%3Cpath%20d%3D%27M44%2014%20q6%206%200%2012%20M51%2010%20q9%2010%200%2020%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.5%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"]
     ]]
   ].map(([t, list]) => ({t, u: '主題教學', c: list.map(([s, t, f]) => ({t, f, u: `https://cyril-mingdao.github.io/${s}/`}))}))},
   {t: '14. API 進階工具', i: '⚙️', u: 'api進階工具', c: [
@@ -572,7 +576,7 @@ function build(n, lv, count){
   // 國旗用 flagcdn 圖片（Windows 不顯示國旗 emoji），與原網站「主題教學」頁一致
   if (n.f){
     const img = document.createElement('img');
-    img.className = 'flag'; img.src = `https://flagcdn.com/${n.f}.svg`; img.alt = '';
+    img.className = 'flag'; img.src = n.f.startsWith('data:') ? n.f : `https://flagcdn.com/${n.f}.svg`; img.alt = '';
     a.prepend(img);
   }
   if (!url.startsWith(SITE)) {
