@@ -508,6 +508,7 @@ const DATA = {t: '宗龍的台語課', u: 'https://sites.google.com/ms.mingdao.e
     {t: '🔔 線頂答題', u: 'https://cyril-mingdao.github.io/taigi-buzzer/'}
   ]},
   // v58（2026-12-20）：主題教學新增 🔤 英文自學材料：拆解發音學英文 ★★★★（english/，圖示沿用該站 favicon；Sites 主題教學 v12）
+  // v61（2026-12-22）：擴充套件加「螢幕錄影（審查中）」，商店公開前不放連結（節點沒有 u＝純文字）
   // v60（2026-12-22）：網站紹介兩支影片換新（華語 bncgPStTtOs、台語 P5IP7_Y38VQ，與 Introduction v10 同步）
   // v59（2026-12-22）：拆解發音學英文換新圖示（隨該站 favicon；Sites 主題教學 v13）
   // v57（2026-12-13）：網站紹介兩支影片換新（華語 hZSVIvkQTPM、台語 ik7exlQQUvc，與 Introduction v8 同步）
@@ -557,6 +558,7 @@ const DATA = {t: '宗龍的台語課', u: 'https://sites.google.com/ms.mingdao.e
       {t: '▶ 宗龍的台語課（師生升級之路）', u: 'https://www.youtube.com/watch?v=8m94O-hLhPw'}
     ]},
     {t: '擴充套件：台語螢幕畫筆', i: '🖊️', u: 'https://cyril-mingdao.github.io/taigi-screen-pen/'},
+    {t: '擴充套件：螢幕錄影（審查中）', i: '🎬'},
     {t: '教師手冊', i: '📘', u: 'https://cyril-mingdao.github.io/taigi-class-games/manual/'}
   ]},
   {t: '常用參考資源', i: '📚', u: 'https://sutian.moe.edu.tw/zh-hant/', c: REF}
@@ -565,15 +567,16 @@ const DATA = {t: '宗龍的台語課', u: 'https://sites.google.com/ms.mingdao.e
 // ===== 繪製 =====
 let total = 0;
 function build(n, lv, count){
-  if (count) total += 1 + (n.q ? 1 : 0);
+  if (count && n.u) total += 1 + (n.q ? 1 : 0);
   const li = document.createElement('li');
   li.className = 'lv' + Math.min(lv, 3) + (n.c && n.c.length && lv >= 3 ? ' grp' : '');
   li._label = n.t;
   const box = document.createElement('div');
   box.className = 'node';
   const a = document.createElement('a');
-  const url = S(n.u);
-  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  const url = n.u ? S(n.u) : '';
+  if (url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else { a.style.cursor = 'default'; a.style.opacity = '.75'; a.style.textDecoration = 'none'; }
   a.textContent = (n.i ? n.i + ' ' : '') + n.t;
   // 國旗用 flagcdn 圖片（Windows 不顯示國旗 emoji），與原網站「主題教學」頁一致
   if (n.f){
@@ -581,7 +584,7 @@ function build(n, lv, count){
     img.className = 'flag'; img.src = n.f.startsWith('data:') ? n.f : `https://flagcdn.com/${n.f}.svg`; img.alt = '';
     a.prepend(img);
   }
-  if (!url.startsWith(SITE)) {
+  if (url && !url.startsWith(SITE)) {
     const e = document.createElement('span');
     e.className = 'ext'; e.textContent = '↗'; e.title = '外部網站';
     a.append(e);
